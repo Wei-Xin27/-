@@ -16,6 +16,7 @@ var 四庫面板 = (function () {
         var 說 = [];
         if (庫.透) 說.push("庫氣" + 庫.庫氣 + "透於" + 庫.透位.join("、"));
         if (庫.沖) 說.push("被" + 庫.沖位.join("、") + "沖開");
+        if (庫.刑) 說.push("被" + 庫.刑位.join("、") + "刑開");
         if (!庫.開) 說.push("庫氣" + 庫.庫氣 + "藏而不用");
         if (原 !== undefined && 原.狀態 != 庫.狀態) 說.push("原局：" + 原.狀態);
         return '<div class="hx-item"><span class="hx-tag ' + (庫.開 ? "hx-合" : "hx-破") + '">' + 庫.狀態 + '</span>' +
@@ -41,7 +42,7 @@ var 四庫面板 = (function () {
             '<span class="hx-count">' + 庫列.length + '</span></div>' + 內容 + '</div>';
         for (var m = 1; m < 階段.length; m++)
             if (!階段[m].結果) html += '<div class="hx-group hx-g-' + 階段[m].階段 + '"><div class="hx-head"><span class="hx-title">' + 階段[m].階段 + '</span></div><div class="hx-empty">' + 階段[m].空 + '</div></div>';
-        html += '<div class="hx-foot">辰戌丑未為四庫，庫氣＝藏干最後一個（辰癸、戌丁、丑辛、未乙）。透出：庫氣在天干（日干也算）；沖開：辰戌、丑未互沖。透出或沖開為開庫，兩者皆無為閉庫。</div></div>';
+        html += '<div class="hx-foot">辰戌丑未為四庫，庫氣＝藏干最後一個（辰癸、戌丁、丑辛、未乙）。透出：庫氣在天干（日干也算）；沖開：辰戌、丑未互沖；刑開：丑戌未互刑、辰辰自刑。透出、沖開、刑開任一為開庫，都沒有為閉庫。</div></div>';
         $("#app-四庫").html(html);
     }
 
