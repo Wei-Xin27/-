@@ -887,3 +887,15 @@ TableCaptionCSS{
 .ss-pos-cell b { display: block; font-size: 11px; color: #8a949e; font-weight: normal; }
 .ss-pos-cell b small { margin-left: 4px; color: #b4bcc4; }
 .ss-pos-cell.ss-hit-cell { background: #dbe8ff; color: #1f3d73; border-color: #b5ccf5; }
+
+/* 十神格面板 */
+.gg-main { background: #c0392b; }
+.gg-name { font-weight: bold; font-size: 16px; color: #333; }
+.gg-row { flex-wrap: nowrap; }
+.gg-god { min-width: 40px; font-weight: bold; color: #333; }
+.gg-bar { position: relative; flex: 0 0 120px; height: 10px; background: #eceff3; border-radius: 5px; }
+.gg-bar i { display: block; height: 100%; background: #9aa5b1; border-radius: 5px; }
+.gg-bar i.gg-over { background: #c0392b; }
+.gg-bar u { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 2px dashed #555; text-decoration: none; }
+.gg-score { min-width: 28px; text-align: right; font-weight: bold; color: #555; }
+.gg-score.gg-over { color: #c0392b; }
