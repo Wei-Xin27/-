@@ -38,15 +38,15 @@ var 十神格面板 = (function () {
             '<span class="hx-note">' + 強.說明 + '</span></div>';
         內容 += '<div class="hx-item gg-row"><span class="gg-god">幫身</span><span class="gg-bar"><i style="width:' + (強.比 * 100) + '%"></i><u style="left:50%"></u></span>' +
             '<span class="gg-score">' + Math.round(強.比 * 100) + '%</span><span class="hx-note">比劫＋印 ' + 強.幫身 + '　剋洩耗（食傷＋財＋官殺）' + 強.剋洩耗 + '</span></div>';
-        for (var h = 0; h < 強.局判.length; h++) {
-            var 加 = 強.局判[h];
+        for (var h = 0; h < 強.局加成.length; h++) {
+            var 加 = 強.局加成[h];
             內容 += '<div class="hx-item"><span class="hx-tag hx-會">' + 加.類別 + '</span><span class="gg-name">' + 加.組 + '</span>' +
-                '<span class="hx-note">' + 加.五行 + '局（' + 加.群 + '）→ ' + 加.側 + '</span></div>';
+                '<span class="hx-note">' + 加.五行 + '局（' + 加.群 + '）　' + 加.側 + ' +' + 加.值 + '</span></div>';
         }
         內容 += '<div class="hx-item"><span class="hx-tag ' + (強.得令 ? "hx-合" : "hx-破") + '">' + (強.得令 ? "得令" : "失令") + '</span>' +
             '<span class="hx-tag ' + (強.根.length ? "hx-合" : "hx-破") + '">' + (強.根.length ? "有根" : "無根") + '</span>' +
             '<span class="hx-note">' + (強.根.length ? 強.根.join("　") : "地支藏干沒有比劫、印") + '</span></div>';
-        內容 += '<div class="hx-foot">幫身 = 比劫＋印；無三合三會時，從強：得令且幫身比 ≥ 80%；從弱：失令、無根且幫身比 ≤ 20%；其餘以 50% 分強弱。有三合、三會成局就直接定：局屬比劫、印 → 從強，屬食傷、財、官殺 → 從弱；兩邊都有則力量大的勝（三會 3、三合 2）。</div>';
+        內容 += '<div class="hx-foot">幫身 = 比劫＋印；從強：得令且幫身比 ≥ 80%；從弱：失令、無根且幫身比 ≤ 20%；其餘以 50% 分強弱。三合、三會成局另加分：三會 +3、三合 +2，局屬比劫、印加幫身，屬食傷、財、官殺加剋洩耗。</div>';
         return 組HTML("原局", "日主強弱", "日主" + 結果.日主, 內容);
     }
 
