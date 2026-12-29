@@ -323,18 +323,13 @@ $(document).on("click tap", "#btn-bz-排八字", function () {
         命盤基本數據分析(八字命盤);
 
         導入命盤提示(八字命盤);
-        更新刑沖合會提示(八字命盤, false, false); //命盤原局；大運、流年要點選後才啟動
         if(輸入曆法 != "干支曆") 命盤寫入網址(輸入資料);  //把排盤的輸入資料放到網址，網址可直接重開同一個命盤
         性格論斷函式(八字命盤); //判斷個性
 
         $("#btn-經典參考").show();
-        $("#btn-刑沖合會提示").show();
         $("#btn-六十甲子").show();
         更新六十甲子(八字命盤);
-        $("#btn-十二長生").show();
-        更新十二長生(八字命盤);
-        更新神煞速查(八字命盤);
-        更新十神面板(八字命盤);
+        面板模塊.排盤(八字命盤);  // 刑沖合會、十二長生、神煞、十神；命盤原局先顯示，大運、流年要點選後才啟動
         $("#ref-經典參考").html(經典參考函式(八字命盤, "PanelGroup"));
         $("#DivRotQuote").hide();
 
@@ -344,8 +339,6 @@ $(document).on("click tap", "#btn-bz-排八字", function () {
 		if(系統.設定.用戶設定.App.天干速查) $("#btn-天干速查").show();
 		if(系統.設定.用戶設定.App.地支速查) $("#btn-地支速查").show();
         if(系統.設定.用戶設定.App.精簡萬年曆) $("#btn-精簡萬年曆").show();
-        if(系統.設定.用戶設定.App.十神格速查) $("#btn-十神格個性").show();
-		if(系統.設定.用戶設定.App.神煞速查) $("#btn-神煞速查").show();
     } // end if
 });  //end of click #btn-bz-排八字
 
@@ -484,9 +477,7 @@ $(document).on("click touchstart", ".大運干支格", function () {
 	    $("#mpxs-流月" + i + "干支").html("-");
 	    //$("#mpxs-流月" + i + "干支").prop('title', "");
 	} //end for 流月
-	更新刑沖合會提示(八字命盤, true, false); //大運啟動
-	更新神煞速查運(八字命盤, true, false);
-	更新十神面板運(八字命盤, true, false);
+	面板模塊.運(八字命盤, true, false); //大運啟動
 });  // end 大運格子 on click
 
 
@@ -585,9 +576,7 @@ $(document).on("click touchstart", ".流年干支格子", function () {
     
     $("#App-流年神煞").html(流年神煞矩陣.join("<br><br>"));
     */
-    更新刑沖合會提示(八字命盤, true, true); //流年啟動
-    更新神煞速查運(八字命盤, true, true);
-    更新十神面板運(八字命盤, true, true);
+    面板模塊.運(八字命盤, true, true); //流年啟動
 });  // end 流年格子 on click
 
 

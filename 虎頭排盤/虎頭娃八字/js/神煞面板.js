@@ -50,9 +50,9 @@ function 神煞轉化判斷(命盤) {
         var 合 = false, 沖者 = "";
         for (var q = 0; q < 4; q++) {
             if (q == 位) continue;
-            var 序 = 刑沖合會支序(支[位], 支[q]);
-            if (刑沖合會六合[序]) 合 = true;
-            if ($.inArray(序, 刑沖合會相沖) >= 0 && 沖者 == "") 沖者 = 支[q];
+            var 序 = 刑沖合會.支序(支[位], 支[q]);
+            if (刑沖合會.六合[序]) 合 = true;
+            if ($.inArray(序, 刑沖合會.相沖) >= 0 && 沖者 == "") 沖者 = 支[q];
         }
         for (var i = 0; i < 各柱[位].length; i++) {
             var 名 = 各柱[位][i], 條目 = 神煞條目名(名), e = 神煞面板條目(名);
@@ -185,7 +185,6 @@ function 更新神煞速查(命盤) {
             $項.find(".sh-hitpos").html(標.length ? '<em>' + 標.join("・") + '</em>' : '<em>命盤</em>');
         }
     });
-    更新神煞速查運(命盤, false, false);   // 大運、流年要點選後才顯示
     神煞面板套用篩選();
 }  // end function 更新神煞速查
 
@@ -256,3 +255,14 @@ $(document).on("click", ".sh-filter", function () {
 });
 $(document).on("input keyup", "#sh-search", 神煞面板套用篩選);
 $(document).on("shown.bs.collapse", "#app-神煞速查", 神煞面板套用篩選);
+
+
+面板模塊.註冊({
+    "名": "神煞",
+    "按鈕": "#btn-神煞速查",
+    "容器": "#app-神煞速查",
+    "設定鍵": "神煞速查",
+    "建立": function () { return 神煞速查(); },   // 神煞速查 在此檔覆蓋 速查表.js 的同名函式，執行時才取用
+    "排盤": function (命盤) { 更新神煞速查(命盤); },
+    "運": function (命盤, 選擇大運, 選擇流年) { 更新神煞速查運(命盤, 選擇大運, 選擇流年); }
+});

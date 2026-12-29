@@ -38,10 +38,8 @@ function 八字命盤初始(){
 	$("#app-四柱宮位").html(四柱宮位速查());
     $("#app-天干速查").html(天干速查());
 	$("#app-地支速查").html(地支速查());
-    $("#app-十神格個性").html(十神格局個性速查());
-	$("#app-神煞速查").html(神煞速查());
     $("#app-六十甲子").html(六十甲子速查());
-    $("#app-十二長生").html(十二長生速查());
+    面板模塊.初始();  // 刑沖合會、十二長生、神煞、十神：建立內容、隱藏按鈕
     $("#ref-八字流年表").html(Gen_流年表格());
 
     $("#DivRotQuote").show();  //show rotating quotes
@@ -53,13 +51,9 @@ function 八字命盤初始(){
 	$("#btn-四柱宮位").hide();
     $("#btn-天干速查").hide();
 	$("#btn-地支速查").hide();
-    $("#btn-十神格個性").hide();
-	$("#btn-神煞速查").hide();
     $("#btn-八字流年表").hide();
     $("#btn-經典參考").hide();
-    $("#btn-刑沖合會提示").hide();
     $("#btn-六十甲子").hide();
-    $("#btn-十二長生").hide();
 
     // ******** Get Browser & IP Info *********
     var systeminfo = $.pgwBrowser();

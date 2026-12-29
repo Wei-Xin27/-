@@ -111,3 +111,12 @@ $(document).on("click", ".cs-filter", function () {
     $列.show();
     if (f == "mine") $列.not(".cs-hit").hide();
 });
+
+
+面板模塊.註冊({
+    "名": "十二長生",
+    "按鈕": "#btn-十二長生",
+    "容器": "#app-十二長生",
+    "建立": function () { return 十二長生速查(); },
+    "排盤": function (命盤) { 更新十二長生(命盤); }
+});
