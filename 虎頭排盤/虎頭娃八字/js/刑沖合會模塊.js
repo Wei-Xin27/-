@@ -219,6 +219,7 @@ var 刑沖合會 = (function () {
                     成員.push({"位": 位.join("/"), "字": 地支組.charAt(i)});
                 }
                 if (!齊備) continue;
+                if (表[t][0] == "三會" && 三會被破(地支組, 池)) continue;
                 var 註 = (表[t][0] == "三刑") ? 表[t][1][地支組] : 表[t][1][地支組] + "局";
                 成局.push({"類別": 表[t][0], "地支": 地支組, "成員": 成員, "註": 註});
             }
@@ -226,6 +227,29 @@ var 刑沖合會 = (function () {
         return 成局;
     }
 
+
+    // 三會不能被刑沖破害，否則不成立：組內地支與組外地支（池中其他柱）相沖、刑、害、破；
+    // 組內本身的相害（卯辰、酉戌）不算。自刑（辰午酉亥）：同一地支在池中出現兩次以上。
+    function 三會被破(地支組, 池) {
+        var 池支 = [];
+        for (var j = 0; j < 池.length; j++) 池支.push(池[j].支);
+        for (var i = 0; i < 池支.length; i++) {
+            if (地支組.indexOf(池支[i]) < 0) continue;
+            for (var k = 0; k < 池支.length; k++) {
+                if (k == i) continue;
+                var 甲 = 池支[i], 乙 = 池支[k];
+                if (甲 == 乙) {
+                    if (自刑.indexOf(甲) >= 0) return true;
+                    continue;
+                }
+                if (地支組.indexOf(乙) >= 0) continue;
+                var 序 = 支序(甲, 乙);
+                if ($.inArray(序, 相沖) >= 0 || $.inArray(序, 相害) >= 0 || $.inArray(序, 相破) >= 0 ||
+                    $.inArray(序, 無禮之刑) >= 0 || 三刑組(甲, 乙) != "") return true;
+            }
+        }
+        return false;
+    }
 
     // 兩地支屬於同一組三合，回傳該組，如 "申子辰"
     function 半合(支1, 支2) {
