@@ -899,3 +899,5 @@ TableCaptionCSS{
 .gg-bar u { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 2px dashed #555; text-decoration: none; }
 .gg-score { min-width: 28px; text-align: right; font-weight: bold; color: #555; }
 .gg-score.gg-over { color: #c0392b; }
+.gg-chg { font-size: 11px; color: #fff; background: #e67e22; border-radius: 8px; padding: 0 6px; }
+.gg-detail { margin-top: 16px; padding-top: 8px; border-top: 2px solid #e3e6ea; }

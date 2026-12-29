@@ -31,6 +31,21 @@ var 十神格面板 = (function () {
     }
 
 
+    function 強弱HTML(結果) {
+        var 強 = 結果.強弱, 從 = (強.判定 == "從強" || 強.判定 == "從弱");
+        var 內容 = '<div class="hx-item"><span class="hx-tag ' + (從 ? "gg-main" : (強.判定.indexOf("強") >= 0 ? "hx-合" : "hx-刑")) + '">' + 強.判定 + '</span>' +
+            (強.從類 != "" ? '<span class="gg-name">' + 強.從類 + '</span>' : '') +
+            '<span class="hx-note">' + 強.說明 + '</span></div>';
+        內容 += '<div class="hx-item gg-row"><span class="gg-god">幫身</span><span class="gg-bar"><i style="width:' + (強.比 * 100) + '%"></i><u style="left:50%"></u></span>' +
+            '<span class="gg-score">' + Math.round(強.比 * 100) + '%</span><span class="hx-note">比劫＋印 ' + 強.幫身 + '　剋洩耗（食傷＋財＋官殺）' + 強.剋洩耗 + '</span></div>';
+        內容 += '<div class="hx-item"><span class="hx-tag ' + (強.得令 ? "hx-合" : "hx-破") + '">' + (強.得令 ? "得令" : "失令") + '</span>' +
+            '<span class="hx-tag ' + (強.根.length ? "hx-合" : "hx-破") + '">' + (強.根.length ? "有根" : "無根") + '</span>' +
+            '<span class="hx-note">' + (強.根.length ? 強.根.join("　") : "地支藏干沒有比劫、印") + '</span></div>';
+        內容 += '<div class="hx-foot">幫身 = 比劫＋印；從強：得令且幫身比 ≥ 80%；從弱：失令、無根且幫身比 ≤ 20%；其餘以 50% 分強弱。</div>';
+        return 組HTML("原局", "日主強弱", "日主" + 結果.日主, 內容);
+    }
+
+
     function 月令HTML(結果) {
         var 令 = 結果.月令, 內容 = "";
         for (var i = 0; i < 令.藏干.length; i++) {
@@ -54,7 +69,7 @@ var 十神格面板 = (function () {
             }
             內容 += '</span><span class="hx-note">' + 局.五行 + '局（' + 局.群 + '）' + (局.成格 ? '，成' + 局.十神 + '格' : '，食傷局不取格') + '</span></div>';
         }
-        return 組HTML("大運", "三合・三會", "", 結果.局.length == 0 ? 空("原局無三合、三會") : 內容, 結果.局.length);
+        return 組HTML("大運", "三合・三會", "", 結果.局.length == 0 ? 空("無三合、三會") : 內容, 結果.局.length);
     }
 
 
@@ -78,10 +93,43 @@ var 十神格面板 = (function () {
     }
 
 
-    function 更新(命盤) {
-        var 結果 = 十神格.分析(命盤);
-        $("#app-定格").html('<div class="hx-panel"><div class="hx-main-title">十神格</div>' +
-            定格HTML(結果) + 月令HTML(結果) + 局HTML(結果) + 分數HTML(結果) + '</div>');
+    // 所有成格的名稱（去重，第一個是定格），沒有就是「不成格」
+    function 格名列(結果) {
+        var 名 = [];
+        for (var i = 0; i < 結果.格列.length; i++) if (名.indexOf(結果.格列[i].格名) < 0) 名.push(結果.格列[i].格名);
+        return 名.length ? 名.join("、") : "不成格";
+    }
+
+    // 三個階段的定格（含兼格）、強弱並排；有變化的標「變」
+    function 階段HTML(階段) {
+        var 內容 = "", 前 = null;
+        for (var i = 0; i < 階段.length; i++) {
+            var 項 = 階段[i], 色 = ["原局", "大運", "流年"][i];
+            if (!項.結果) {
+                內容 += '<div class="hx-item"><span class="hx-tag hx-' + (i == 1 ? "會" : "害") + '">' + 項.階段 + '</span><span class="hx-empty">' + 項.空 + '</span></div>';
+                continue;
+            }
+            var 格 = 格名列(項.結果), 強 = 項.結果.強弱.判定 + (項.結果.強弱.從類 != "" ? "（" + 項.結果.強弱.從類 + "）" : "");
+            var 變格 = 前 !== null && 前.格 != 格, 變強 = 前 !== null && 前.強 != 強;
+            內容 += '<div class="hx-item"><span class="hx-tag hx-' + (i == 1 ? "會" : (i == 2 ? "害" : "合")) + '">' + 項.階段 + '</span>' +
+                (項.副題 != "" && i > 0 ? '<span class="hx-sub">' + 項.副題 + '</span>' : '') +
+                '<span class="gg-name">' + 格 + '</span>' + (變格 ? '<span class="gg-chg">變</span>' : '') +
+                '<span class="gg-name">' + 強 + '</span>' + (變強 ? '<span class="gg-chg">變</span>' : '') + '</div>';
+            前 = {"格": 格, "強": 強};
+        }
+        return 組HTML("原局", "格局變化", "原局 → 大運 → 流年", 內容);
+    }
+
+
+    // 下面的明細顯示目前選到的最後一個階段（含大運、流年干支）
+    function 更新(命盤, 選擇大運, 選擇流年) {
+        var 階段 = 十神格.分階段(命盤, 選擇大運, 選擇流年), 末 = null;
+        for (var i = 0; i < 階段.length; i++) if (階段[i].結果) 末 = 階段[i];
+        var 結果 = 末.結果;
+        var 明細名 = 末.階段 == "原局" ? "原局" : 末.階段 + "（原局" + (末.階段 == "流年" && 階段[1].結果 ? "＋" + 階段[1].副題 : "") + "＋" + 末.副題 + "）";
+        $("#app-定格").html('<div class="hx-panel"><div class="hx-main-title">十神格</div>' + 階段HTML(階段) +
+            '<div class="hx-main-title gg-detail">' + 明細名 + '明細</div>' +
+            定格HTML(結果) + 強弱HTML(結果) + 月令HTML(結果) + 局HTML(結果) + 分數HTML(結果) + '</div>');
     }
 
     return {"更新": 更新};
@@ -93,5 +141,5 @@ var 十神格面板 = (function () {
     "按鈕": "#btn-定格",
     "容器": "#app-定格",
     "設定鍵": "定格",
-    "排盤": function (命盤) { 十神格面板.更新(命盤); }
+    "運": function (命盤, 選擇大運, 選擇流年) { 十神格面板.更新(命盤, 選擇大運, 選擇流年); }   // 排盤時（false, false）顯示命盤原局
 });
