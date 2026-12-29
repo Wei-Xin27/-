@@ -334,6 +334,7 @@ $(document).on("click tap", "#btn-bz-排八字", function () {
         $("#btn-十二長生").show();
         更新十二長生(八字命盤);
         更新神煞速查(八字命盤);
+        更新十神面板(八字命盤);
         $("#ref-經典參考").html(經典參考函式(八字命盤, "PanelGroup"));
         $("#DivRotQuote").hide();
 
@@ -485,6 +486,7 @@ $(document).on("click touchstart", ".大運干支格", function () {
 	} //end for 流月
 	更新刑沖合會提示(八字命盤, true, false); //大運啟動
 	更新神煞速查運(八字命盤, true, false);
+	更新十神面板運(八字命盤, true, false);
 });  // end 大運格子 on click
 
 
@@ -585,6 +587,7 @@ $(document).on("click touchstart", ".流年干支格子", function () {
     */
     更新刑沖合會提示(八字命盤, true, true); //流年啟動
     更新神煞速查運(八字命盤, true, true);
+    更新十神面板運(八字命盤, true, true);
 });  // end 流年格子 on click
 
 
