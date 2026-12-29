@@ -93,6 +93,7 @@ function 系統參數(){
 						this.神煞速查=true;
                         this.十神格速查=true;
                         this.定格=true;
+                        this.四庫=true;
                         this.八字流年表=true;
                     },
 

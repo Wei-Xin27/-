@@ -89,6 +89,7 @@ function GenAppMenu(){
 	AppMenuContent.push('<button id="btn-地支速查" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#app-地支速查">地支</button>');
     AppMenuContent.push('<button id="btn-十神格個性" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#app-十神格個性">十神</button>');
     AppMenuContent.push('<button id="btn-定格" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#app-定格">定格</button>');
+    AppMenuContent.push('<button id="btn-四庫" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#app-四庫">四庫</button>');
     AppMenuContent.push('<button id="btn-經典參考" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#ref-經典參考">經典</button>');
     AppMenuContent.push('<button id="btn-神煞速查" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#app-神煞速查">神煞</button>');
 	AppMenuContent.push('<button id="btn-八字流年表" style="margin-right: 5px;" class="btn btn-info" data-toggle="collapse" data-target="#ref-八字流年表">流年表</button>');
